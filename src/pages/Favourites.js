@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { removeFavourite } from '../components/storage';
 
 const Favourites = () => {
   const [favourites, setFavourites] = useState([]);
-
+const handleRemove = (id) => setFavourites(removeFavourite(id));
   useEffect(() => {
     const savedFavourites = JSON.parse(localStorage.getItem('favourites')) || [];
     setFavourites(savedFavourites);
@@ -29,6 +30,9 @@ const Favourites = () => {
                   <p className="movies-list--title">{movie.title}</p>
                   </div>
               </Link>
+               <button className="button-favourite" onClick={() => handleRemove(movie.id)}>
+                Remove
+                </button>
             </li>
           ))}
         </ul>
