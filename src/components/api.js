@@ -1,5 +1,18 @@
 const apiKey = '39aef1fe202d396da43aaee435d1e2cc';
 
+export const getSimilarMovies = async (movieId) => {
+  try {
+    const response = await fetch(
+      `https://api.themoviedb.org/3/movie/${movieId}/recommendations?api_key=${apiKey}`
+    );
+    const data = await response.json();
+    return data.results;
+  } catch (error) {
+    console.error('Error fetching similar movies:', error);
+    return [];
+  }
+};
+
 export const getTrendingMovies = async () => {
   try {
     const response = await fetch(

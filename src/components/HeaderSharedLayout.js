@@ -18,6 +18,7 @@ const HeaderSharedLayout = () => {
                 Movies
               </NavLink>
             </li>
+            <li><NavLink to="/recommendations" className="nav-link">For you</NavLink></li>
             <li>
               <NavLink to="/favourites" className="nav-link">
                 Favourites

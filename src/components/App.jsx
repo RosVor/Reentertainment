@@ -8,6 +8,7 @@ const Favourites = lazy(() => import('../pages/Favourites'));
 const MovieDetails = lazy(() => import('../pages/MovieDetails'));
 const Cast = lazy(() => import('./Cast'));
 const Reviews = lazy(() => import('./Reviews'));
+const Recommendations = lazy(() => import('../pages/Recommendations'));
 
 const App = () => {
   return (
@@ -16,6 +17,7 @@ const App = () => {
         <Route index element={<Home />} />
         <Route path="movies" element={<Movies />} />
         <Route path="favourites" element={<Favourites />} />
+        <Route path="recommendations" element={<Recommendations />} />
         <Route path="movies/:movieId" element={<MovieDetails />}>
           <Route path="cast" element={<Cast />} />
           <Route path="reviews" element={<Reviews />} />
